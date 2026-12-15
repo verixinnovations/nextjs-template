@@ -1,10 +1,10 @@
 npm run format:check && npm run lint && npm run typecheck
 
 branch="$(git rev-parse --abbrev-ref HEAD)"
-# if [ "$branch" = "prod" ] || [ "$branch" = "main" ]; then
-#   echo "Direct commits to $branch branch is blocked. Create a feature branch and open a PR."
-#   exit 1
-# fi
+if [ "$branch" = "prod" ] || [ "$branch" = "main" ]; then
+  echo "Direct commits to $branch branch is blocked. Create a feature branch and open a PR."
+  exit 1
+fi
 
 # Enforce branch naming on non-main branches (main is the trunk for this starter)
 if [ "$branch" != "main" ]; then
