@@ -1,26 +1,60 @@
-@import "tailwindcss";
+/*
+ * Style entry point. Order matters:
+ *   1. tailwindcss        — utilities + the `dark` custom variant below
+ *   2. @heroui/styles     — component structures and its default theme
+ *   3. assets/css/theme.css — OUR brand palette; unlayered, so it wins
+ *   4. assets/css/lib.css — the escape hatch for one-off CSS
+ */
+@import 'tailwindcss';
+@import '@heroui/styles';
+@import '../assets/css/theme.css';
+@import '../assets/css/lib.css';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Dark mode is class-based (`.dark` on <html>), not media-query based.
+ * HeroUI's `useTheme` writes that class, so `dark:` utilities and HeroUI
+ * components stay in sync. Without this line `dark:` follows the OS only.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Expose the palette in assets/css/theme.css as Tailwind utilities:
+ * bg-primary, text-primary-foreground, border-border, bg-brand-soft, …
+ * `inline` keeps the var() reference live, so a theme switch recolours
+ * every utility without a rebuild.
+ */
 @theme inline {
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-soft: var(--secondary-soft);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-contrast: var(--brand-contrast);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Focus ring follows the brand colour instead of Tailwind's default blue. */
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
 }

@@ -1,0 +1,9 @@
+commit_msg_file=$1
+commit_msg=$(cat "$commit_msg_file")
+valid_commit_regex="^(feat|fix|chore|docs|style|refactor|test)(\([a-z0-9-]+\))?: .{5,}"
+
+if ! echo "$commit_msg" | grep -Eq "$valid_commit_regex"; then
+  echo "❌ Invalid commit message format!"
+  echo "Format must be: <type>: <description> (e.g., feat: add payment gateway) types include: feat, fix, chore, docs, style, refactor, test"
+  exit 1
+fi

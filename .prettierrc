@@ -1,0 +1,30 @@
+{
+  "semi": true,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "trailingComma": "es5",
+  "printWidth": 80,
+  "plugins": [
+    "prettier-plugin-organize-imports",
+    "prettier-plugin-sort-imports",
+    "prettier-plugin-packagejson",
+    "prettier-plugin-tailwindcss"
+  ],
+  "importTypeOrder": ["NPMPackages", "localImports"],
+  "tailwindAttributes": ["className", "classNames", "classes"],
+  "overrides": [
+    {
+      "files": ["*.json", "*.md"],
+      "options": {
+        "trailingComma": "none"
+      }
+    },
+    {
+      "files": "package.json",
+      "options": {
+        "plugins": ["prettier-plugin-packagejson"]
+      }
+    }
+  ],
+  "tailwindStylesheet": "./app/globals.css"
+}

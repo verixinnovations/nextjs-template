@@ -1,0 +1,99 @@
+/*
+ * ===========================================================================
+ *  BRAND THEME — edit this file to rebrand the app
+ * ===========================================================================
+ *
+ * Every colour the app uses is declared here, once, for light and dark.
+ * Tailwind picks them up as utilities (bg-primary, text-secondary, …) through
+ * the `@theme inline` block in app/globals.css. HeroUI picks up `--accent`,
+ * which is aliased to `--primary` below, so components and utilities never
+ * drift apart.
+ *
+ * Colours are oklch(lightness chroma hue) — lightness 0–1, chroma 0–0.4,
+ * hue 0–360. Raise chroma for more vivid, lower it for more muted.
+ *
+ * Dark mode is a class on <html> (`.dark`), applied by HeroUI's `useTheme`.
+ * `prefers-color-scheme` is the default when the user picks "system".
+ * ===========================================================================
+ */
+
+/* ---------------------------------------------------------------------------
+ * 1. Brand colours — LIGHT
+ * ------------------------------------------------------------------------ */
+:root,
+.light,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Brand. Change these two and the whole app follows. */
+  --primary: oklch(0.55 0.22 265);
+  --secondary: oklch(0.68 0.16 175);
+
+  /* Text on top of the brand colours. */
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary-foreground: oklch(0.2 0.03 175);
+
+  /* Muted tint of the brand, for subtle backgrounds and badges. */
+  --primary-soft: oklch(0.55 0.22 265 / 0.12);
+  --secondary-soft: oklch(0.68 0.16 175 / 0.14);
+
+  /* Page surface. HeroUI's own surface tokens build on these. */
+  --background: oklch(0.98 0.002 265);
+  --foreground: oklch(0.2 0.02 265);
+  --muted: oklch(0.55 0.02 265);
+  --border: oklch(0.88 0.01 265);
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. Brand colours — DARK
+ *    Same hues, lifted lightness. Keep the hue, adjust lightness/chroma.
+ * ------------------------------------------------------------------------ */
+.dark,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --primary: oklch(0.68 0.19 265);
+  --secondary: oklch(0.75 0.14 175);
+
+  --primary-foreground: oklch(0.16 0.04 265);
+  --secondary-foreground: oklch(0.18 0.03 175);
+
+  --primary-soft: oklch(0.68 0.19 265 / 0.18);
+  --secondary-soft: oklch(0.75 0.14 175 / 0.16);
+
+  --background: oklch(0.17 0.02 265);
+  --foreground: oklch(0.95 0.01 265);
+  --muted: oklch(0.68 0.02 265);
+  --border: oklch(0.3 0.02 265);
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. HeroUI bridge
+ *    HeroUI v3 has no --primary/--secondary; its brand colour is --accent.
+ *    Aliasing keeps HeroUI components on the same palette as Tailwind utils.
+ *    HeroUI derives --accent-hover / --accent-soft from --accent itself.
+ * ------------------------------------------------------------------------ */
+:root,
+.light,
+.default,
+[data-theme='light'],
+[data-theme='default'],
+.dark,
+[data-theme='dark'] {
+  --accent: var(--primary);
+  --accent-foreground: var(--primary-foreground);
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. Semantic aliases
+ *    Use these in components so a palette swap never requires a JSX edit.
+ * ------------------------------------------------------------------------ */
+:root,
+.light,
+[data-theme='light'],
+.dark,
+[data-theme='dark'] {
+  --brand: var(--primary);
+  --brand-soft: var(--primary-soft);
+  --brand-contrast: var(--secondary);
+}

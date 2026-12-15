@@ -1,0 +1,59 @@
+/*
+ * Escape hatch for CSS Tailwind cannot express.
+ *
+ * Keep this file small. Anything a utility can do belongs on the element as
+ * `className`; only keyframes, complex selectors, and third-party overrides
+ * belong here. Brand colours live in assets/css/theme.css, never here.
+ */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+  font-family: var(--font-sans);
+  font-feature-settings:
+    'calt' 1,
+    'liga' 1,
+    'clig' 1,
+    'kern' 1;
+  font-variation-settings:
+    'wght' 400,
+    'slnt' 0,
+    'XTRA' 0,
+    'XOPQ' 100,
+    'YTLC' 500,
+    'YTUC' 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  -moz-tab-size: 4;
+  tab-size: 4;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--foreground);
+  line-height: 1.5;
+  margin: 0 auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+section,
+header,
+footer {
+  max-width: 1800px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.debug {
+  background-color: red !important;
+}
